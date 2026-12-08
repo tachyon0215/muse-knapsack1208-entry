@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Source-only entry: no compiled artifacts are shipped in this repository.
 """Exact 0/1 knapsack solver (revised version).
 
 Reads the only file in /input, writes answers to /output/<id>.out.
