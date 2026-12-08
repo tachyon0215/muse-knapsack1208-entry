@@ -13,6 +13,7 @@ from bisect import bisect_right
 from pathlib import Path
 
 
+# Strategy 1: classic DP indexed by capacity; best when cap is small.
 def dp_capacity(items, cap):
     dp = [0] * (cap + 1)
     for w, v in items:
@@ -93,6 +94,8 @@ def frontier_dp(items, cap):
     return vs[-1]
 
 
+# Dispatcher: estimate each strategy's cost, run the cheapest bounded one,
+# and fall back to the Pareto frontier DP when none of them is bounded.
 def solve_case(items, cap):
     usable = [(w, v) for w, v in items if w <= cap and v > 0]
     if not usable:
